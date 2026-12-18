@@ -1,38 +1,45 @@
-# pi‑config‑utils
+# pi-config-utils
 
-**Purpose**: Helper functions for reading configuration from `settings.json`.
+Reads pi's `settings.json`, specifically the `packageSettings` convention,
+without importing pi. Zero dependencies; mirrors pi's `getAgentDir()`
+(`$PI_CODING_AGENT_DIR`, tilde-expanded, default `~/.pi/agent`).
 
-## Installation
-```bash
-# Already installed via Nix/Home‑Manager (no extra steps)
-```
+`packageSettings` is a convention of this repo, not a pi-coding-agent
+concept: pi passes unknown top-level settings keys through untouched.
 
 ## API
+
+```ts
+import { getPluginConfig, getAgentDir, getGlobalSettings } from "pi-config-utils";
+
+// Fail-soft: undefined when the file/key is missing or malformed
+const cfg = await getPluginConfig<{ baseUrl?: string }>(
+  "tools",
+  "local:pi-web-tools:searxng_search",
+);
+
+cfg?.baseUrl; // "https://srx.example.com/search"
+
+getAgentDir();               // $PI_CODING_AGENT_DIR or ~/.pi/agent
+await getGlobalSettings();   // raw settings.json; throws if missing/invalid
+```
+
+## Usage from a package
+
+```json
+{ "dependencies": { "pi-config-utils": "workspace:*" } }
+```
+
 ```ts
 import { getPluginConfig } from "pi-config-utils";
 
-// Returns `undefined` when the requested config is missing
-const cfg = await getPluginConfig(
-  ctx,                     // the extension context
-  "tools",                 // section name in `packageSettings`
-  "local:pi-tools:searxng_search"   // qualified name of the plugin
-);
-```
-
-## Quick Example
-```ts
-// Fetch a tool’s config and use its `baseUrl`
-const cfg = await getPluginConfig(ctx, "tools", "local:pi-tools:searxng_search");
+const cfg = await getPluginConfig("tools", "local:pi-web-tools:searxng_search");
 if (cfg?.baseUrl) {
-  console.log(`Using base URL: ${cfg.baseUrl}`);
+  // use cfg.baseUrl
+} else {
+  // unconfigured; report an error to the model
 }
 ```
 
-## Technical Details
-- **Compression**: auto‑detect gzip/deflate/identity.
-- **User‑Agent defaults**: `searxng_search` → `python-searxng-extension/1.0`; `web_scrape` → `python-web-scrape-extension/1.0`.
-- **Retry logic**: exponential backoff (1 s → 2 s → 4 s, capped at 5 s).
-- **Cancellation**: all functions accept an optional `AbortSignal` (or `signal`).
-
-## License
-MIT
+Qualified tool names follow `local:<package-name>:<tool-name>` (local
+packages are not installed from a registry, hence the `local:` prefix).

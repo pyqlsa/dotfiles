@@ -1,0 +1,25 @@
+{
+  "name": "pi-web-tools",
+  "version": "1.1.0",
+  "description": "Web search (SearXNG) and web scraping tools for pi, running in-process",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "dependencies": {
+    "parse5": "8.1.1",
+    "pi-config-utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  }
+}

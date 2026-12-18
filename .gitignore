@@ -1,3 +1,4 @@
 result
-result-man
+result-*
 *.qcow2
+node_modules

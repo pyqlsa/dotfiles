@@ -1,39 +1,75 @@
-import { SettingsManager, getAgentDir } from "@mariozechner/pi-coding-agent";
-import { cwd } from "node:process";
+/**
+ * Read pi's settings.json without importing pi.
+ *
+ * Zero pi imports: mirrors pi's getAgentDir() ($PI_CODING_AGENT_DIR,
+ * tilde-expanded, default ~/.pi/agent) and reads the file directly. Usable
+ * from any local package via workspace:* and testable with `bun test`
+ * without pi installed.
+ *
+ * `packageSettings` is a convention of this repo (see settings.json), not a
+ * pi-coding-agent concept: pi passes unknown top-level keys through.
+ */
+
+import { readFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 export type PluginConfigType = "extensions" | "tools";
 
+/** Shape of `packageSettings`: section -> qualified name -> per-tool config. */
+export type PackageSettings = {
+  tools?: Record<string, Record<string, unknown>>;
+  extensions?: Record<string, Record<string, unknown>>;
+  [section: string]: Record<string, Record<string, unknown>> | undefined;
+};
+
+function expandTilde(p: string): string {
+  if (p === "~") return homedir();
+  if (p.startsWith("~/")) return join(homedir(), p.slice(2));
+  return p;
+}
+
+/** The pi agent dir: $PI_CODING_AGENT_DIR (tilde-expanded) or ~/.pi/agent. */
+export function getAgentDir(): string {
+  const envDir = process.env.PI_CODING_AGENT_DIR;
+  if (envDir) {
+    return expandTilde(envDir);
+  }
+  return join(homedir(), ".pi", "agent");
+}
+
+/** Path to the global settings.json in the agent dir. */
+export function getSettingsPath(): string {
+  return join(getAgentDir(), "settings.json");
+}
+
+/** Read settings.json; throws if missing or invalid JSON. `getPluginConfig()` is the fail-soft variant. */
+export async function getGlobalSettings(): Promise<Record<string, unknown>> {
+  const raw = await readFile(getSettingsPath(), "utf8");
+  return JSON.parse(raw) as Record<string, unknown>;
+}
+
 /**
- * Retrieves configuration from a `packageSettings` in `settings.json` file.
+ * Read packageSettings[type][qualifiedName] from settings.json.
  *
- * @param ctx The extension context.
- * @param type The section to look in ('extensions' or 'tools').
- * @param qualifiedName The URN-style name (e.g., 'npm:@my-org/searxng-ext:searxng_search').
- * @returns The configuration object if found, otherwise undefined.
+ * Fail-soft: missing file, invalid JSON, or absent key yield undefined.
+ *
+ * Never write to stdout from here: callers run inside pi's process, whose
+ * TUI shares the same fd.
+ *
+ * @param type packageSettings section ('extensions' or 'tools').
+ * @param qualifiedName URN-style name, e.g. 'local:pi-web-tools:searxng_search'.
+ * @returns The per-tool config object, or undefined.
  */
-export async function getPluginConfig(
-  ctx: any,
+export async function getPluginConfig<T extends Record<string, unknown> = Record<string, unknown>>(
   type: PluginConfigType,
   qualifiedName: string,
-) {
+): Promise<T | undefined> {
   try {
-    // We use a fresh SettingsManager to ensure we can always read the disk,
-    // as ctx.settingsManager might be undefined or restricted in some environments.
-    const agentDir = getAgentDir();
-    const settings = SettingsManager.create(cwd(), agentDir);
-    const globalSettings = settings.getGlobalSettings() as any;
-    const packageSettings = (globalSettings as any).packageSettings;
-
-    return packageSettings?.[type]?.[qualifiedName];
+    const settings = await getGlobalSettings();
+    const packageSettings = settings.packageSettings as PackageSettings | undefined;
+    return packageSettings?.[type]?.[qualifiedName] as T | undefined;
   } catch {
-    // Fail soft: a missing or unreadable config just means "no override".
-    // NOTE: never console.log()/print here. Extensions execute inside pi's
-    // own process (see docs/how-pi-works.md), so any write to stdout lands on
-    // the same fd as its TUI and corrupts the rendered screen — pi renders
-    // incrementally and cannot resync around out-of-band writes.
-    //
-    // Use ctx.ui.notify()/setStatus() for user-facing feedback instead, and if
-    // diagnostics are needed, gate them behind an env var writing to a file.
     return undefined;
   }
 }

@@ -44,6 +44,20 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # Converts bun.lock into Nix expressions (fetchurl fixed-output derivations
+    # per registry package) and provides a build hook that materializes
+    # node_modules offline from the store. Same input/branch as
+    # numtide/llm-agents.nix: Mic92's fork is the only line that accepts the
+    # lockfileVersion >= 2 that bun >= 1.3 writes (upstream master rejects
+    # ours: "Unsupported lockfile version: '2'"). Switch to
+    # github:nix-community/bun2nix once these PRs land upstream:
+    bun2nix = {
+      # https://github.com/nix-community/bun2nix/pull/106
+      # https://github.com/nix-community/bun2nix/pull/110
+      url = "github:Mic92/bun2nix/llm-agents";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     jail-nix = {
       url = "sourcehut:~alexdavid/jail.nix";
     };
@@ -65,6 +79,7 @@
     , nixos-hardware
     , comfyui-nix
     , llm-agents
+    , bun2nix
     , jail-nix
     , disko
     , ...
@@ -99,6 +114,7 @@
           #inputs.neovim-flake.overlays.default
           comfyui-nix.overlays.default
           llm-agents.overlays.shared-nixpkgs
+          bun2nix.overlays.default
           (import ./pkgs { inherit lib; })
           (final: prev: {
             neovimPQ = inputs.neovim-flake.packages.${final.stdenv.hostPlatform.system}.default;
@@ -130,6 +146,13 @@
     in
     {
       devShells = {
+        # Toolchain for the bun workspace in pkgs/pi-config/packages: bun
+        # (same 1.4.x line the jail runs) + the native bun2nix CLI (the
+        # published WASM bun2nix rejects lockfileVersion 2). Used directly
+        # and by scripts/gen-bun-nix.sh.
+        js = pkgs.mkShell {
+          packages = [ pkgs.bun pkgs.bun2nix ];
+        };
         py = import ./shells/py.nix {
           inherit pkgs;
           python = pkgs.python-basic;
@@ -159,6 +182,11 @@
       {
         packages = {
           "jailed-pi" = jailedPi;
+        };
+        checks = {
+          # Builds the pi packages store copy and runs its checkPhase
+          # (bun test over the workspace; fully offline).
+          pi-web-tools = pkgs.jailed.piConfig."pi-packages";
         };
         apps = {
           "jailed-pi" = {

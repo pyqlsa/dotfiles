@@ -35,15 +35,41 @@
     "blockImages": false
   },
   "enabledModels": ["unsloth--*", "ggml-org--*"],
-  "packages": ["./packages/pi-tools/", "./packages/pi-config-utils/"],
+  "packages": ["./packages/pi-web-tools/", "./packages/pi-config-utils/"],
   "extensions": [],
   "skills": [],
   "prompts": [],
   "themes": [],
   "packageSettings": {
     "tools": {
-      "local:pi-tools:searxng_search": {
-        "baseUrl": "https://srx.bleak-shaula.ts.net/search"
+      "local:pi-web-tools:searxng_search": {
+        "baseUrl": "https://srx.bleak-shaula.ts.net/search",
+        "defaults": {
+          "numResults": 10,
+          "numRetries": 3,
+          "userAgent": "pi-web-tools-searxng/1.0"
+        }
+      },
+      "local:pi-web-tools:web_fetch": {
+        "defaults": {
+          "numRetries": 3,
+          "maxChars": 15000,
+          "timeoutMs": 30000,
+          "userAgent": "pi-web-tools-web-fetch/1.0"
+        },
+        "links": {
+          "mode": "markdown",
+          "schemes": ["http", "https"]
+        }
+      },
+      "local:pi-web-tools:web_download": {
+        "defaults": {
+          "outputDir": "downloads",
+          "maxBytes": 50000000,
+          "numRetries": 3,
+          "timeoutMs": 120000,
+          "userAgent": "pi-web-tools-web-download/1.0"
+        }
       }
     }
   }

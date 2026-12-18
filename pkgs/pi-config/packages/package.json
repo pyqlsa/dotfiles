@@ -1,0 +1,5 @@
+{
+  "name": "pi-config-workspace",
+  "private": true,
+  "workspaces": ["*"]
+}

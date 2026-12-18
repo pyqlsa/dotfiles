@@ -1,6 +1,7 @@
 {
   "name": "pi-config-utils",
   "version": "1.0.0",
+  "description": "Helpers for reading pi's settings.json (packageSettings) without importing pi",
   "type": "module",
   "main": "./index.ts",
   "exports": {
@@ -11,8 +12,5 @@
     "skills": [],
     "prompts": [],
     "themes": []
-  },
-  "peerDependencies": {
-    "@mariozechner/pi-coding-agent": "*"
   }
 }
