@@ -87,7 +87,7 @@ in
       rocmPackages.clr
       rocmPackages.rocminfo
       rocmPackages.amdsmi
-      nvtopPackages.amd
+      nvtop
       clinfo
     ];
   };
