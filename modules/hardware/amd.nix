@@ -37,6 +37,7 @@ in
       enable = true;
       settings = cfg.hardware.amd.lactSettings;
     };
+    systemd.services.lactd.serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/rm -f /run/lactd.sock";
 
     hardware.graphics = {
       # opencl

@@ -90,13 +90,13 @@
       enable = true;
       graphical = true;
       lactSettings = {
-        version = 5;
+        version = 7;
         daemon = {
           log_level = "info";
           admin_group = "wheel";
           disable_clocks_cleanup = false;
+          apply_settings_timer = 5;
         };
-        apply_settings_timer = 5;
         gpus = {
           "1002:744C-1849:5333-0000:03:00.0" = {
             fan_control_enabled = false;
