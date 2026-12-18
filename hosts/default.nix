@@ -69,10 +69,6 @@ in
       #sdImageOptionsModule
     ] ++ modules;
   };
-  "9500" = {
-    inherit modules;
-    system = "x86_64-linux";
-  };
   nixos-wks = {
     inherit modules;
     system = "x86_64-linux";
