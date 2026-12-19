@@ -37,6 +37,12 @@ hf download unsloth/Qwen3.6-35B-A3B-MTP-GGUF README.md Qwen3.6-35B-A3B-MXFP4_MOE
 # 27b + mmproj + mtp
 hf download unsloth/Qwen3.8-27B-GGUF README.md Qwen3.8-27B-UD-Q4_K_XL.gguf Qwen3.8-27B-UD-Q5_K_M.gguf mmproj-BF16.gguf mmproj-F16.gguf MTP/mtp-Qwen3.8-27B-Q4_0.gguf
 
+# 35b
+hf download unsloth/Qwen4-35B-A3B-GGUF README.md \
+  UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf \
+  UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf \
+  mmproj-BF16.gguf
+
 
 # 30b
 hf download unsloth/North-Mini-Code-1.0-GGUF README.md North-Mini-Code-1.0-MXFP4_MOE.gguf

@@ -1,6 +1,6 @@
 {
   "defaultProvider": "local",
-  "defaultModel": "unsloth--Qwen3.8-27B",
+  "defaultModel": "unsloth--Qwen4-35B-A4B",
   "defaultThinkingLevel": "high",
   "thinkingBudgets": {
     "minimal": 1024,

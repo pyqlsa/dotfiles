@@ -111,6 +111,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -145,6 +146,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -178,6 +180,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -211,6 +214,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -246,6 +250,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -284,6 +289,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -322,6 +328,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -360,6 +367,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               cmd = ''${llama-server} --port ''${PORT} --no-webui \
                 --model ''${models_dir}/''${model_file} \
@@ -400,6 +408,7 @@ in
               };
               env = [
                 "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
               ];
               #  --spec-type draft-mtp \
               #  --spec-draft-n-max 3 \
@@ -423,6 +432,62 @@ in
                 --ctx-checkpoints ''${ctx_checkpoints} \
                 --n-gpu-layers 999 \
                 --split-mode layer \
+                --cache-type-k q8_0 \
+                --cache-type-v q8_0 \
+                --jinja
+              '';
+            };
+            "unsloth--Qwen4-35B-A4B" = {
+              name = "unsloth--Qwen4-45B-A4B";
+              description = "unsloth quantization of qwen 4";
+              macros = {
+                "model_file" = "unsloth/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf";
+                "mmproj_file" = "unsloth/Qwen4-35B-A3B-GGUF/mmproj-BF16.gguf";
+                "default_ctx" = 262144;
+                "ubatch_size" = 512;
+                "batch_size" = 2048;
+                "temp" = 1.0; # Qwen4 model card, thinking mode
+                "top_p" = 0.95;
+                "top_k" = 20;
+                "min_p" = 0.0;
+                "presence_penalty" = 0.0; # card: presence penalty is the anti-repetition knob for thinking models, not repeat penalty
+                "repetition_penalty" = 1.0; # card: repetition_penalty=1.0 in thinking mode (was 1.1, which forces paraphrasing loops during long reasoning)
+              };
+              env = [
+                "CUDA_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "HIP_VISIBLE_DEVICES=0,1" # use discrete gpus, skip integrated gpu; core dumps when running on integrated gpu likely due to mxfp4 quant
+                "GGML_CUDA_DISABLE_GRAPHS=1" # rocm memory leak with qwen4
+              ];
+              #  --spec-type draft-mtp \
+              #  --spec-draft-n-max 3 \
+              #  --spec-draft-p-min 0.70 \
+              #  --spec-draft-ngl all \
+              #  --spec-draft-type-k q8_0 \
+              #  --spec-draft-type-v q8_0 \
+              cmd = ''${llama-server} --port ''${PORT} --no-webui \
+                --model ''${models_dir}/''${model_file} \
+                --mmproj ''${models_dir}/''${mmproj_file} \
+                --ctx-size ''${default_ctx} \
+                --ubatch-size ''${ubatch_size} \
+                --batch-size ''${batch_size} \
+                --temperature ''${temp} \
+                --top-p ''${top_p} \
+                --top-k ''${top_k} \
+                --min-p ''${min_p} \
+                --repeat-penalty ''${repetition_penalty} \
+                --presence-penalty ''${presence_penalty} \
+                --threads ''${threads} \
+                --ctx-checkpoints ''${ctx_checkpoints} \
+                --n-gpu-layers 999 \
+                --split-mode layer \
+                --tensor-split 1,1 \
+                --load-mode mmap \
+                --lazy-mode on \
+                --override-tensor "per_layer_token_embd=CPU" \
+                --spec-type draft-mtp \
+                --spec-draft-n-max 2 \
+                --parallel 1 \
+                --flash-attn on \
                 --cache-type-k q8_0 \
                 --cache-type-v q8_0 \
                 --jinja
