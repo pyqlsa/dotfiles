@@ -186,7 +186,7 @@
         checks = {
           # Builds the pi packages store copy and runs its checkPhase
           # (bun test over the workspace; fully offline).
-          pi-web-tools = pkgs.jailed.piConfig."pi-packages";
+          pi-packages = pkgs.jailed.piConfig."pi-packages";
         };
         apps = {
           "jailed-pi" = {

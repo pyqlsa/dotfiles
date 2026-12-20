@@ -35,12 +35,27 @@
     "blockImages": false
   },
   "enabledModels": ["unsloth--*", "ggml-org--*"],
-  "packages": ["./packages/pi-web-tools/", "./packages/pi-config-utils/"],
+  "packages": [
+    "./packages/pi-web-tools/",
+    "./packages/pi-config-utils/",
+    "./packages/pi-statusline/"
+  ],
   "extensions": [],
   "skills": [],
   "prompts": [],
   "themes": [],
   "packageSettings": {
+    "extensions": {
+      "local:pi-statusline": {
+        "enabled": true,
+        "showTokenTotals": true,
+        "showCacheHit": true,
+        "showSessionName": true,
+        "showContextBar": true,
+        "showCompactionReserves": true,
+        "showTps": true
+      }
+    },
     "tools": {
       "local:pi-web-tools:searxng_search": {
         "baseUrl": "https://srx.bleak-shaula.ts.net/search",

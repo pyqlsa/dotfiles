@@ -15,7 +15,7 @@ let
   # doCheck runs the hook's `bun test` over the workspace (offline).
   pi-packages = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "pi-agent-packages";
-    version = "1.1.0";
+    version = "1.2.0";
     src = ./packages;
 
     nativeBuildInputs = [ pkgs.bun2nix.hook ];
@@ -48,3 +48,4 @@ in
 {
   inherit settings-json models-json pi-packages;
 }
+# build cache buster

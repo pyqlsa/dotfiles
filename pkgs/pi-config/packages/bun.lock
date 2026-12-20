@@ -9,6 +9,13 @@
       "name": "pi-config-utils",
       "version": "1.0.0",
     },
+    "pi-statusline": {
+      "name": "pi-statusline",
+      "version": "1.0.0",
+      "dependencies": {
+        "pi-config-utils": "workspace:*",
+      },
+    },
     "pi-web-tools": {
       "name": "pi-web-tools",
       "version": "1.1.0",
@@ -27,6 +34,8 @@
     "parse5": ["parse5@8.1.1", "", { "dependencies": { "entities": "^9.0.0" } }, "sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w=="],
 
     "pi-config-utils": ["pi-config-utils@workspace:pi-config-utils"],
+
+    "pi-statusline": ["pi-statusline@workspace:pi-statusline"],
 
     "pi-web-tools": ["pi-web-tools@workspace:pi-web-tools"],
 

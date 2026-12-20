@@ -14,6 +14,7 @@ and bind-mounted into the jail (see `../jailed.nix`):
 |---|---|
 | [`pi-web-tools`](packages/pi-web-tools/) | `searxng_search` + `web_fetch` + `web_download` (in-process TS, parse5 extraction) |
 | [`pi-config-utils`](packages/pi-config-utils/) | Dependency-free `packageSettings` reader shared by local packages |
+| [`pi-statusline`](packages/pi-statusline/) | Custom two-line footer: model, effort, context, compaction, git branch, session stats, tokens/sec |
 
 ## Workspace / dependency workflow
 
@@ -46,7 +47,7 @@ factory-level, all offline). Run locally with
 its check phase:
 
 ```sh
-nix build .#checks.x86_64-linux.pi-web-tools
+nix build .#checks.x86_64-linux.pi-packages
 ```
 
 ## Store layout

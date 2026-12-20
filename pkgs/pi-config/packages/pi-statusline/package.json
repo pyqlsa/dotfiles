@@ -1,0 +1,21 @@
+{
+  "name": "pi-statusline",
+  "version": "1.0.0",
+  "description": "Custom two-line footer/status-line for pi: model, effort, context, compaction, git branch, session stats, and tokens/sec",
+  "type": "module",
+  "main": "./extensions/index.ts",
+  "exports": {
+    ".": "./extensions/index.ts"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "dependencies": {
+    "pi-config-utils": "workspace:*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  }
+}
