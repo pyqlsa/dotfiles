@@ -108,7 +108,7 @@
           "thinkingLevelMap": {
             "minimal": null,
             "low": "low",
-            "medium": "low",
+            "medium": null,
             "high": "high",
             "xhigh": "xhigh",
             "max": null
@@ -150,7 +150,7 @@
             "minimal": null,
             "low": "low",
             "medium": "medium",
-            "high": "xhigh",
+            "high": null,
             "xhigh": "xhigh",
             "max": null
           },
